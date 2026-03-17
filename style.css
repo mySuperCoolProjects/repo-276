@@ -1,0 +1,638 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue';
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+}
+
+.card {
+  position: relative;
+  width: 400px;
+  height: 450px;
+  border: 2px solid rgba(40, 44, 90, 0.8);
+  border-radius: 50px;
+  overflow: hidden;
+  background: #0a0d1e;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 13, 30, 1) 0%,
+    rgba(26, 27, 59, 1) 100%
+  );
+  transform: scale(0.8);
+}
+.card:hover .background-overlay {
+  transform: scale(1.5);
+}
+.card:hover .x-icon {
+  opacity: 1;
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  display: grid;
+  grid-template-columns: repeat(30, 10px); /* 20 columns */
+  grid-template-rows: repeat(35, 10px); /* 8 rows */
+  gap: 5px; /* Optional: space between icons */
+  width: max-content;
+  height: max-content;
+  pointer-events: none;
+  z-index: 0;
+  transition: all 0.3s linear;
+}
+
+.bgGradient {
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 13, 30, 0.95) 75%,
+    rgba(26, 27, 59, 0.5) 100%
+  );
+}
+
+.x-icon {
+  width: 5px;
+  height: 5px;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMTAiIHkyPSIxMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGxpbmUgeDE9IjEwIiB5MT0iMCIgeDI9IjAiIHkyPSIxMCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+');
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: rotateX 3s linear infinite;
+  opacity: 0.4;
+  transition: opacity 0.1s ease-in-out;
+}
+
+/* Animate with delay using nth-child */
+.x-icon:nth-child(odd) {
+  animation-delay: 0.3s;
+}
+.x-icon:nth-child(3n) {
+  animation-delay: 0.6s;
+}
+.x-icon:nth-child(4n + 2) {
+  animation-delay: 0.9s;
+}
+.x-icon:nth-child(5n + 1) {
+  animation-delay: 1.2s;
+}
+.x-icon:nth-child(6n + 3) {
+  animation-delay: 1.5s;
+}
+
+@keyframes rotateX {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.leftBall {
+  position: absolute;
+  top: -60px;
+  left: -50px;
+  width: 175px;
+  height: 150px;
+  background: linear-gradient(
+    45deg,
+    rgba(190, 156, 252, 1) 0%,
+    rgba(93, 81, 208, 0.9) 100%
+  );
+  filter: blur(25px);
+}
+
+.topBall {
+  position: absolute;
+  top: -60px;
+  left: 150px;
+  width: 350px;
+  height: 125px;
+  background: linear-gradient(
+    45deg,
+    rgba(190, 156, 252, 0.8) 0%,
+    rgba(93, 81, 208, 0.9) 100%
+  );
+  filter: blur(25px);
+}
+
+.whiteReflex {
+  position: absolute;
+  width: 300px;
+  height: 20px;
+  top: -18px;
+  right: 0;
+  transform: rotate(2deg);
+  background: white;
+  z-index: 1;
+  filter: blur(3px);
+}
+
+.verticalReflex {
+  position: absolute;
+  width: 50px;
+  height: 350px;
+  top: -3px;
+  right: -7px;
+  transform: rotate(-2deg);
+  background: transparent;
+  border-right: 10px solid white;
+  border-top: 5px solid white;
+  border-top-right-radius: 50px;
+  z-index: 1;
+  filter: blur(2px);
+}
+
+.purpleReflex {
+  position: absolute;
+  width: 15px;
+  height: 300px;
+  top: 30px;
+  right: -10px;
+  transform: rotate(-2deg);
+  z-index: 2;
+  filter: blur(2px);
+  background: #a946c5;
+  background: linear-gradient(
+    0deg,
+    rgba(208, 38, 255, 1) 50%,
+    rgba(255, 254, 255, 1) 100%
+  );
+}
+
+.bottomBall {
+  position: absolute;
+  bottom: 75px;
+  left: -25px;
+  width: 60px;
+  height: 75px;
+  background: linear-gradient(
+    45deg,
+    rgba(190, 156, 252, 0.8) 0%,
+    rgba(93, 81, 208, 0.9) 100%
+  );
+  filter: blur(25px);
+}
+
+.rightGlow {
+  position: absolute;
+  bottom: 140px;
+  right: -35px;
+  width: 50px;
+  height: 205px;
+  background: rgba(208, 38, 255, 0.3);
+  filter: blur(25px);
+  transform: rotate(-7deg);
+}
+
+.title {
+  position: relative;
+  font-size: 2em;
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 20px;
+  padding-top: 35px;
+  z-index: 2;
+  transition: all 0.2s linear;
+  user-select: none;
+}
+.title:hover {
+  font-size: 2.1em;
+  cursor: pointer;
+}
+
+.description {
+  position: relative;
+  font-size: 0.9em;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  padding-left: 20px;
+  padding-top: 15px;
+  z-index: 2;
+  transition: all 0.2s linear;
+  user-select: none;
+}
+.description:hover {
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+.graph {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 20px;
+  overflow: visible;
+  transition: transform 0.1s ease-in-out;
+}
+
+.graph:hover {
+  transform: translateX(-50%) scale(1.1);
+  cursor: pointer;
+}
+
+.chart-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 70px 70px; /* distanza tra le linee */
+  background-position: 65%;
+  z-index: 1;
+}
+
+.glowPoints {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.glowPoint1 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 175px;
+  left: 7px;
+  filter: blur(2px);
+  opacity: 1;
+}
+
+.glowPoint2 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 135px;
+  left: 35px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: appear 0.2s linear forwards 0.3s;
+}
+
+.glowPoint3 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 85px;
+  left: 77px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: appear 0.2s linear forwards 0.8s;
+}
+
+.glowPoint4 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 127px;
+  left: 147px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: appear 0.2s linear forwards 1.5s;
+}
+
+.glowPoint5 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 54px;
+  left: 217px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: appear 0.2s linear forwards 2.4s;
+}
+
+.glowPoint6 {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  boerder-radius: 50%;
+  background: white;
+  top: 63px;
+  left: 288px;
+  filter: blur(2px);
+  opacity: 0;
+  animation: appear 0.2s linear forwards 3.4s;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+.barChart {
+  position: absolute;
+  z-index: 1;
+}
+
+.graphPolyline {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: drawLine 5s ease-out forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.buttons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 50px;
+  width: 65%;
+  height: 50px;
+}
+
+.open {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 90px;
+  height: 40px;
+  background: #18171c;
+  border-radius: 10px;
+  border: 1.5px solid #1e1f27;
+  box-shadow: 0px 0px 10px #141234;
+  transition: transform 0.1s ease-out;
+}
+.open:hover {
+  transform: translateY(-50%) scale(1.1);
+  cursor: pointer;
+}
+.open:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.close {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 90px;
+  height: 40px;
+  background: #18171c;
+  border-radius: 10px;
+  border: 1.5px solid #1e1f27;
+  box-shadow: 0px 0px 10px #141234;
+  transition: transform 0.1s ease-out;
+}
+.close:hover {
+  transform: translateY(-50%) scale(1.1);
+  cursor: pointer;
+}
+.close:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.purpleDot {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  background: #785ff6;
+  border-radius: 50%;
+  animation: ripple 0.7s linear infinite;
+}
+
+@keyframes ripple {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(120, 95, 246, 0.3),
+      0 0 0 0.1em rgba(120, 95, 246, 0.3),
+      0 0 0 0.2em rgba(120, 95, 246, 0.3),
+      0 0 0 0.3em rgba(120, 95, 246, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 0 0.1em rgba(120, 95, 246, 0.3),
+      0 0 0 0.2em rgba(120, 95, 246, 0.2),
+      0 0 0 0.3em rgba(120, 95, 246, 0.1),
+      0 0 0 0.4em rgba(120, 95, 246, 0);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(120, 95, 246, 0.3),
+      0 0 0 0.1em rgba(120, 95, 246, 0.3),
+      0 0 0 0.2em rgba(120, 95, 246, 0.3),
+      0 0 0 0.3em rgba(120, 95, 246, 0.3);
+  }
+}
+
+.btn-write {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding-left: 20px;
+  color: white;
+  user-select: none;
+}
+
+.plus {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.arrowSvg {
+  pointer-events: none;
+  user-select: none;
+}
+
+.arrowBall {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: white;
+  top: 101px;
+  left: 40%;
+  border-radius: 50%;
+}
+
+.arrowPoint {
+  position: absolute;
+  width: 7px; /* Increased for better triangle appearance */
+  height: 7px;
+  background: white;
+  top: 101px;
+  left: 58.2%;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transform: rotate(90deg);
+}
+
+.plusSign {
+  position: absolute;
+  top: 94px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 27, 59, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  filter: blur(1px);
+  opacity: 0.3;
+}
+.s1 {
+  top: 35%;
+  left: 7%;
+}
+.s2 {
+  top: 40%;
+  left: 35%;
+}
+.s3 {
+  top: 38%;
+  left: 60%;
+}
+.s4 {
+  top: 36%;
+  left: 70%;
+}
+.s5 {
+  top: 29%;
+  left: 86%;
+}
+.s6 {
+  top: 60%;
+  left: 10%;
+}
+.s7 {
+  top: 56%;
+  left: 38%;
+}
+.s8 {
+  top: 63%;
+  left: 61%;
+}
+.s9 {
+  top: 63%;
+  left: 84%;
+}
+.s10 {
+  top: 66%;
+  left: 30%;
+}
+.s11 {
+  top: 73%;
+  left: 34%;
+}
+.s12 {
+  top: 73%;
+  left: 51%;
+}
+.s13 {
+  top: 71%;
+  left: 63%;
+}
+.s14 {
+  top: 69%;
+  left: 89%;
+}
+.s15 {
+  top: 78%;
+  left: 82%;
+}
+.s16 {
+  top: 77%;
+  left: 87%;
+}
+.s17 {
+  top: 90%;
+  left: 17%;
+}
+.s18 {
+  top: 92%;
+  left: 49%;
+}
+.s19 {
+  top: 93%;
+  left: 61%;
+}
+.s20 {
+  top: 97%;
+  left: 41%;
+}
+.s21 {
+  top: 98%;
+  left: 74%;
+}
